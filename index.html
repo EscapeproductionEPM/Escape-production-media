@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Escape Production Media (EPM) dezvoltă jocuri Roblox și proiecte creative în Roblox Studio.">
+  <title>Escape Production Media — Jocuri Roblox</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a10;
+      --panel: #11121b;
+      --text: #f7f7fb;
+      --muted: #a4a5b4;
+      --red: #ff3e59;
+      --blue: #4a8dff;
+      --purple: #a45bff;
+      --line: rgba(255, 255, 255, .1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .top-glow {
+      position: absolute;
+      inset: -220px 0 auto;
+      height: 690px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 30%, rgba(255, 62, 89, .2), transparent 40%),
+        radial-gradient(ellipse at 80% 15%, rgba(74, 141, 255, .18), transparent 38%),
+        radial-gradient(ellipse at 60% 65%, rgba(164, 91, 255, .12), transparent 40%);
+      filter: blur(20px);
+      z-index: -1;
+    }
+    header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), var(--purple) 58%, var(--blue));
+      box-shadow: 0 8px 26px rgba(164, 91, 255, .28);
+      font-size: 15px;
+      letter-spacing: -.08em;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .16em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #c8c8d2; font-size: 14px; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .2s ease, border-color .2s ease, filter .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .38); }
+    .button-primary {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(105deg, #f33c5b, #9b50f4 57%, #477fff);
+      box-shadow: 0 10px 30px rgba(155, 80, 244, .2);
+    }
+    .hero { padding: 105px 0 90px; text-align: center; }
+    .version-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #ff465b;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .045);
+      color: #d7d4e2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #64e6a3; box-shadow: 0 0 12px #64e6a3; }
+    h1 {
+      max-width: 860px;
+      margin: 25px auto 18px;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+    }
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, #ff3b32 8%, #d91420 52%, #740713 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .hero-copy { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 22px; color: #858694; font-size: 13px; }
+    .section { padding: 50px 0 80px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .section-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.045em; }
+    .section-heading p { max-width: 430px; margin: 0; color: var(--muted); font-size: 14px; }
+    .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .game-card {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018) 60%), var(--panel);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .game-card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, .24); }
+    .game-card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -75px;
+      top: -105px;
+      border-radius: 50%;
+      background: var(--card-glow);
+      filter: blur(55px);
+      opacity: .42;
+      pointer-events: none;
+    }
+    .game-card > * { position: relative; }
+    .game-card.red { --card-glow: var(--red); }
+    .game-card.blue { --card-glow: var(--blue); }
+    .game-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      background: #0a0a12;
+    }
+    .game-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .game-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .07);
+      font-size: 24px;
+    }
+    .tag { padding: 5px 9px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #d5d5df; font-size: 11px; font-weight: 700; }
+    .game-card h3 { margin: 25px 0 5px; font-size: 25px; letter-spacing: -.04em; }
+    .game-card p { margin: 0; color: #a4a5b4; font-size: 14px; }
+    .event-date { margin-top: 9px !important; color: #ff9aa6 !important; font-weight: 700; }
+    .game-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14px; font-weight: 700; }
+    .game-link span { transition: transform .2s ease; }
+    .game-link:hover span { transform: translateX(4px); }
+    .about {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 40px;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(120deg, rgba(164, 91, 255, .09), rgba(255, 255, 255, .025) 55%, rgba(74, 141, 255, .08));
+    }
+    .about-art {
+      min-height: 225px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 62, 89, .25), transparent 28%),
+        radial-gradient(circle at 65% 40%, rgba(74, 141, 255, .25), transparent 40%),
+        #0c0d15;
+    }
+    .about-logo {
+      display: block;
+      width: min(100%, 520px);
+      height: auto;
+      filter: drop-shadow(0 16px 28px rgba(255, 62, 89, .2));
+    }
+    .about-copy h2 { margin: 0 0 12px; font-size: 32px; letter-spacing: -.05em; }
+    .about-copy p { margin: 0; color: #b2b2c0; }
+    .profile-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .profile-label { color: #898a99; font-size: 13px; }
+    .profile-name { padding: 7px 11px; border: 1px solid var(--line); border-radius: 9px; background: rgba(0, 0, 0, .2); font-weight: 700; font-size: 14px; }
+    .social {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 23px 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .035);
+    }
+    .social-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .social h3 { margin: 0; font-size: 18px; }
+    .social p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    footer { padding: 25px 0 35px; border-top: 1px solid rgba(255, 255, 255, .07); color: #858694; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: #fff; }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 30px, 560px); }
+      .nav { height: 70px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 9px 11px; font-size: 12px; }
+      .hero { padding: 78px 0 60px; }
+      .hero-copy { font-size: 15px; }
+      .section { padding: 35px 0 58px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .games-grid, .about { grid-template-columns: 1fr; }
+      .game-card { min-height: 270px; }
+      .about { gap: 22px; padding: 18px; }
+      .about-art { min-height: 190px; }
+      .social { align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <header>
+    <nav class="nav container" aria-label="Navigare principală">
+      <a class="brand" href="#acasa" aria-label="Escape Production Media - pagina principală">
+        <span class="brand-mark" aria-hidden="true">EPM</span>
+        <span>Escape Production<small>MEDIA • ROBLOX STUDIO</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#jocuri">Jocuri</a>
+        <a href="#despre">Despre noi</a>
+        <a href="#social">Comunitate</a>
+      </div>
+      <a class="nav-cta" href="#jocuri">Explorează jocurile <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="acasa">
+      <span class="version-label">v1.1</span><br>
+      <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Creativitate construită în Roblox</div>
+      <h1 class="gradient-text">Escape Production Media</h1>
+      <p class="hero-copy">Bine ai venit în Escape Production Media — bucură-te și distrează-te pe jocurile noastre de pe Roblox!</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#jocuri">Descoperă jocurile <span aria-hidden="true">↓</span></a>
+        <a class="button" href="https://www.tiktok.com/@escape.production.media?_r=1&amp;_t=ZN-9BytDscSqiU" target="_blank" rel="noopener noreferrer">Urmărește-ne pe TikTok <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-note">Escape Production Media <span aria-hidden="true">·</span> Roblox Studio <span aria-hidden="true">·</span> Comunitate</p>
+    </section>
+
+    <section class="section container" id="jocuri">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Joacă acum</div>
+          <h2>Jocurile noastre</h2>
+        </div>
+        <p>Intră în experiențele create de Escape Production Media și descoperă ce te așteaptă în fiecare joc.</p>
+      </div>
+      <div class="games-grid">
+        <article class="game-card red">
+          <div class="game-cover">
+            <img src="nibiru-festival.png" alt="Imagine din jocul nibiru festival SHOW">
+          </div>
+          <div class="card-top">
+            <div class="game-icon" aria-hidden="true">🎪</div>
+            <span class="tag">SHOW</span>
+          </div>
+          <div>
+            <h3>nibiru festival</h3>
+            <p>Un festival plin de energie, momente speciale și distracție alături de comunitate.</p>
+            <p class="event-date">Ediția 2: 24 decembrie – 5 ianuarie</p>
+            <a class="game-link" href="https://www.roblox.com/share?code=fc4ea6c01dd23a42b2b0e737e8a379c1&amp;type=ExperienceDetails&amp;stamp=1796496461283" target="_blank" rel="noopener noreferrer">Joacă pe Roblox <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="game-card blue">
+          <div class="game-cover">
+            <img src="fura-butoanele.png" alt="Imagine din jocul fura butoanele youtuberilor">
+          </div>
+          <div class="card-top">
+            <div class="game-icon" aria-hidden="true">🖲️</div>
+            <span class="tag">EMP</span>
+          </div>
+          <div>
+            <h3>fura butoanele youtuberilor</h3>
+            <p>Pornește într-o aventură haotică și încearcă să furi butoanele youtuberilor!</p>
+            <a class="game-link" href="https://www.roblox.com/share?code=9b9a5e66546bf845b48be3cd7d910512&amp;type=ExperienceDetails&amp;stamp=1796496605682" target="_blank" rel="noopener noreferrer">Joacă pe Roblox <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="despre">
+      <div class="about">
+        <div class="about-art">
+          <img class="about-logo" src="epm-logo.png" alt="Logo Escape Production Media">
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Despre proiect</div>
+          <h2>Construim lumi. Creăm momente.</h2>
+          <p>Escape Production Media (EPM) este un proiect dedicat dezvoltării de jocuri Roblox și creativității în Roblox Studio. Descoperă jocurile noastre, proiectele și noutățile comunității.</p>
+          <div class="profile-row">
+            <span class="profile-label">Creator pe Roblox</span>
+            <a class="profile-name" href="https://www.roblox.com/search/users?keyword=Escapetsunami_ro" target="_blank" rel="noopener noreferrer">@Escapetsunami_ro ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="social" id="social">
+        <div>
+          <h3>Urmărește proiectul</h3>
+          <p>Vezi clipuri, noutăți și momente din culisele jocurilor noastre.</p>
+        </div>
+        <div class="social-actions">
+          <a class="button" href="https://www.roblox.com/share/g/494819827" target="_blank" rel="noopener noreferrer">Comunitatea Roblox <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="https://www.tiktok.com/@escape.production.media?_r=1&amp;_t=ZN-9BytDscSqiU" target="_blank" rel="noopener noreferrer">TikTok EPM <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner container">
+      <span>© <span id="year">2026</span> Escape Production Media. Creat cu pasiune în Roblox Studio.</span>
+      <div class="footer-links">
+        <a href="#jocuri">Jocuri</a>
+        <a href="https://www.tiktok.com/@escape.production.media?_r=1&amp;_t=ZN-9BytDscSqiU" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
